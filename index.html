@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mhdsaiubdllah</title>
+
+<style>
+:root{
+  --bg:#0b1220; 
+  --card:#101a2f; 
+  --muted:#93a4c7; 
+  --text:#eaf1ff;
+  --brand:#4da3ff; 
+  --brand2:#7c5cff; 
+  --border:rgba(255,255,255,.08);
+  --shadow:0 10px 30px rgba(0,0,0,.35); 
+  --radius:18px;
+}
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background: radial-gradient(1200px 500px at 10% 0%, rgba(77,163,255,.18), transparent 60%),
+              radial-gradient(900px 500px at 90% 10%, rgba(124,92,255,.16), transparent 60%),
+              var(--bg);
+  color:var(--text);
+}
+
+.container{max-width:1100px;margin:auto;padding:20px}
+
+header{
+  backdrop-filter:blur(10px);
+  background:rgba(11,18,32,.7);
+  border-bottom:1px solid var(--border);
+}
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 20px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.logo{
+  width:40px;height:40px;
+  border-radius:12px;
+  background:linear-gradient(135deg,var(--brand),var(--brand2));
+}
+
+.brand h1{margin:0;font-size:16px}
+.brand p{margin:0;font-size:12px;color:var(--muted)}
+
+.hero{
+  margin-top:20px;
+  background:linear-gradient(135deg, rgba(77,163,255,.14), rgba(124,92,255,.10));
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:20px;
+}
+
+/* ===== PRODUCT CARD FULL IMAGE ===== */
+
+.productCard{
+  margin-top:20px;
+  display:flex;
+  align-items:stretch;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  min-height:320px;
+}
+
+.productImg{
+  width:420px;
+  position:relative;
+  overflow:hidden;
+}
+
+.productImg img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.tag{
+  position:absolute;
+  top:15px;
+  left:15px;
+  background:rgba(0,0,0,.6);
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:12px;
+}
+
+.productBody{
+  flex:1;
+  padding:25px;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.titleRow{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+}
+
+.stock{
+  font-size:12px;
+  background:rgba(255,255,255,.06);
+  padding:6px 10px;
+  border-radius:20px;
+  border:1px solid var(--border);
+  color:var(--muted);
+}
+
+.desc{
+  font-size:14px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.btn{
+  padding:12px 18px;
+  border-radius:12px;
+  border:none;
+  cursor:pointer;
+  font-size:14px;
+  font-weight:500;
+}
+
+.btn.primary{
+  background:linear-gradient(135deg,var(--brand),var(--brand2));
+  color:white;
+}
+
+.btn.secondary{
+  background:rgba(255,255,255,.06);
+  color:white;
+  border:1px solid var(--border);
+}
+
+.actions{
+  margin-top:auto;
+  display:flex;
+  gap:10px;
+}
+
+footer{
+  margin-top:40px;
+  padding:20px 0;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+}
+
+/* Responsive */
+@media(max-width:850px){
+  .productCard{flex-direction:column;}
+  .productImg{width:100%;height:300px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo"></div>
+      <div>
+        <h1>mhdsaiubdllah</h1>
+        <p>Muhammad Sa'i Ubaidillah</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="hero">
+    <h2>Selamat datang 👋</h2>
+    <p style="color:var(--muted);margin:5px 0 0;">Botol Yakult Kemasan Saset.</p>
+  </div>
+
+  <div class="productCard">
+    <div class="productImg">
+      <img src="yakult.jpg" alt="Botol Yakult Kemasan Saset">
+      <div class="tag">Limited Edition</div>
+    </div>
+
+    <div class="productBody">
+      <div class="titleRow">
+        <h2>Botol Yakult Kemasan Saset</h2>
+        <div class="stock">Stok: 1 (Limited)</div>
+      </div>
+
+      <p class="desc">
+        Botol Yakult Kemasan Saset edisi paling spesial, kelihatan imut, manis, dan bikin nagih…
+        walaupun kadang suka ngambek nggak jelas, tetap jadi favorit selamanya ❤️
+        stok limited edition, cuma ada satu di dunia 😉
+      </p>
+
+      <div class="actions">
+        <button class="btn primary" onclick="order()">Pesan via WhatsApp</button>
+        <button class="btn secondary" onclick="copyText()">Copy Pesan</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © <span id="year"></span> mhdsaiubdllah
+  </footer>
+
+</div>
+
+<script>
+const WHATSAPP_NUMBER = "6281234567890"; // GANTI NOMOR KAMU
+
+function buildMessage(){
+  return `Halo, saya mau order:
+Botol Yakult Kemasan Saset (Limited Edition)
+
+Nama:
+Alamat:
+Catatan:`;
+}
+
+function order(){
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildMessage())}`;
+  window.open(url, "_blank");
+}
+
+function copyText(){
+  navigator.clipboard.writeText(buildMessage());
+  alert("Pesan berhasil dicopy!");
+}
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
